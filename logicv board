@@ -30,9 +30,14 @@ As of right now, the code I use doesn't seem the most modular, and I can't reall
 
 I have to make 3 positions for now, and I will use javascript to assign a position ID to each spot. I will first have to manually assign and size each position. Then, I will be able to animate the triangle in between position ID's, resulting in a reworked system that doesn't require the use of ::after or ::before and make the animations easier and the overlay text be able to stay the same size and position with the text below it without any problems (unless you zoom out too far)
 
+
+
+
 Steps to work out:
 
 1. test using the skill item and equip, make the rotation and size based on the original game menu.
+
+
 
 2. Use the arrow keys to be able to switch between items, and make the items resize first
 

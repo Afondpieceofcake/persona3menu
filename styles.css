@@ -45,7 +45,7 @@ body {
   display: flex;
   align-items: center;
   flex-flow: column nowrap;
-  left: 0%;
+  left: -60%;
   top: 0%;
   background-color: transparent;
   width: fit-content;
@@ -68,19 +68,35 @@ body {
   width: 22.2vh;
   height: 7.4vh;
   font-family: "menutext";
-  font-size: 6rem;
+  font-size: 4rem;
   font-weight: 600;
   background-color: transparent;
   border-radius: 16px;
   margin: 20px 5px;
   position: relative;
   -webkit-text-stroke: 7px;
-  letter-spacing: 1px;
-  font-style: italic;
-  color: #5ee0ff;
-  transition: transform 0.3s ease;
+  letter-spacing: -2.3px;
+  transform: skewX(-18deg);
+  transition: scale 0.3s ease;
 }
 
+/* Individual Word Positioning*/
+
+.menu-skill {
+  rotate: -25deg;
+  translate: -2.5rem 1.5rem;
+}
+
+.menu-item-p {
+  rotate: -12deg;
+}
+
+.menu-equip {
+  rotate: -22deg;
+  translate: -1.4rem -3.2rem;
+}
+
+/* Overlay management */
 .main-menu_overlay-1 {
   position: fixed;
   width: 28vh;
@@ -91,7 +107,7 @@ body {
 }
 
 .main-menu_overlay-1 .item-holder {
-  clip-path: polygon(0% 28%, 81% 40%, 100% 28%);
+  clip-path: polygon(26% 43%, 84% 33.5%, 95% 12%);
   background-color: white;
 }
 
@@ -100,9 +116,27 @@ body {
   z-index: 5;
 }
 
+/* Overlay Position ID management */
+
+.position-1 {
+  clip-path: polygon(26% 43%, 84% 33.5%, 95% 12%);
+}
+
+.positions-2 {
+  clip-path: polygon(26% 43%, 84% 33.5%, 95% 12%);
+}
+
+.position-3 {
+  clip-path: polygon(26% 43%, 84% 33.5%, 95% 12%);
+}
+
 .selected {
-  transform: scale(1.3);
-  transition: transform 0.3s ease;
+  scale: 1.6;
+  transition: scale 0.3s ease;
+}
+
+.selected.original {
+  color: black;
 }
 
 /* make 3 different ones, and loop their usage */
