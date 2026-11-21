@@ -34,8 +34,12 @@ function itemSelect(element) {
         previousOverlay = overlay;
         selector = Math.min(menuItem.length / 2 - 1, selector + 1);
         overlay = Math.min(menuItem.length / 2 + 2, selector + 3);
-        menuOverlay.classList.add(`position-${selector + 1}`);
-        menuOverlay.classList.remove(`position-${previousSelector + 1}`);
+        menuOverlay.classList.add(
+          `position-${Math.min(menuItem.length / 2, selector + 1)}`,
+        );
+        menuOverlay.classList.remove(
+          `position-${Math.min(menuItem.length / 2 + 1, selector + 3)}`,
+        );
         console.log(selector);
         console.log(overlay);
         break;
