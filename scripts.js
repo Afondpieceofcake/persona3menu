@@ -26,8 +26,11 @@ function itemSelect(element) {
       case "ArrowRight":
         event.preventDefault();
         previousSelector = selector;
-        selector = Math.min(menuItem.length - 1, selector + 1);
+        selector = Math.min(originalItems.length - 1, selector + 1);
         break;
+
+      default:
+        return;
     }
 
     originalItems[previousSelector].classList.remove("selected", "original");
@@ -36,6 +39,9 @@ function itemSelect(element) {
     overlays.forEach(function (layer) {
       const overlayItems = layer.querySelectorAll(".menu-item");
       const holder = layer.querySelector(".item-holder");
+
+      overlayItems[previousSelector].classList.remove("selected");
+      overlayItems[selector].classList.add("selected");
 
       holder.classList.remove(`position-${previousSelector + 1}`);
       holder.classList.add(`position-${selector + 1}`);
