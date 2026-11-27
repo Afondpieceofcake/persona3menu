@@ -146,6 +146,15 @@ body {
   }
 }
 
+@keyframes select_anim2 {
+  0% {
+    scale: 1.7;
+  }
+  90% {
+    scale: 1.7;
+  }
+}
+
 .item-holder :nth-child(even) {
   color: #23affb;
 }
@@ -218,8 +227,10 @@ body {
   );
   background-color: white;
   transition: clip-path 0.05s ease-in-out;
+}
 
-  animation: select_anim 0.4s ease-in-out infinite;
+.overlay-1 .item-holder.select-anim {
+  animation: select_anim 0.2s ease-in-out;
 }
 
 .overlay-2 .item-holder {
@@ -232,9 +243,6 @@ body {
   transition: clip-path 0.05s ease-in-out;
   animation: overlay_pulse 1s linear infinite;
   animation-delay: 0.3s;
-}
-
-.overlay-1 .item-holder .selected {
 }
 
 .overlay-1 .menu-item {
@@ -340,7 +348,7 @@ body {
 
 .selected {
   scale: 1.5;
-  transition: scale 0.3s ease;
+  animation: select_anim2 0.2s linear;
 }
 
 .selected.original {

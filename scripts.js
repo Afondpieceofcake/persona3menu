@@ -1,7 +1,13 @@
 const originalItems = document.querySelectorAll(".main-menu .menu-item");
 const overlays = document.querySelectorAll(".main-menu_overlay");
 
-function itemSelect(element) {
+function animate(holder) {
+  holder.classList.remove("select-anim");
+  void holder.offsetWidth;
+  holder.classList.add("select-anim");
+}
+
+function itemSelect() {
   let selector = 0; /* Remember to change this to 0 once prototype is done */
   let previousSelector = 0;
 
@@ -45,6 +51,7 @@ function itemSelect(element) {
 
       holder.classList.remove(`position-${previousSelector + 1}`);
       holder.classList.add(`position-${selector + 1}`);
+      animate(holder);
     });
   });
 }
