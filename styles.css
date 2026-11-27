@@ -1,46 +1,47 @@
 @import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap");
 
-/* Define --x --y and --dx and --dy for modular recurring animations, */
+/* skrrmbap boop badap  */
 
-@property --dx1 {
+@property --addposx1 {
   syntax: "<percentage>";
   inherits: false;
   initial-value: 0%;
 }
 
-@property --dy1 {
+@property --addposy1 {
   syntax: "<percentage>";
   inherits: false;
   initial-value: 0%;
 }
 
-@property --dx2 {
+@property --addposx2 {
   syntax: "<percentage>";
   inherits: false;
   initial-value: 0%;
 }
 
-@property --dy2 {
+@property --addposy2 {
   syntax: "<percentage>";
   inherits: false;
   initial-value: 0%;
 }
 
-@property --dx3 {
+@property --addposx3 {
   syntax: "<percentage>";
   inherits: false;
   initial-value: 0%;
 }
 
-@property --dy3 {
+@property --addposy3 {
   syntax: "<percentage>";
   inherits: false;
   initial-value: 0%;
 }
 
-@keyframes overlay_pulse {
-  50% {
-  }
+@property --d_select {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
 }
 
 @font-face {
@@ -95,12 +96,54 @@ body {
   height: fit-content;
   padding: 10rem;
 
-  --dx1: -3%;
-  --dy1: 0%;
-  --dx2: 1%;
-  --dy2: 1%;
-  --dx3: 2%;
-  --dy3: 0%;
+  --addposx1: -3%;
+  --addposy1: 0%;
+  --addposx2: 1%;
+  --addposy2: 1%;
+  --addposx3: 2%;
+  --addposy3: 0%;
+}
+
+@keyframes overlay_pulse {
+  0% {
+    --addposx1: -3%;
+    --addposy1: 1%;
+    --addposx2: 1%;
+    --addposx3: 2%;
+    --addposy3: 0%;
+  }
+
+  3% {
+    --addposx1: -6%;
+    --addposx2: 3%;
+    --addposx3: 3%;
+    --addposy3: 1%;
+  }
+
+  10% {
+    --addposx1: -6%;
+    --addposy1: 1%;
+    --addposx2: 3%;
+    --addposx3: 3%;
+    --addposy3: 1%;
+  }
+
+  13% {
+    --addposx1: -3%;
+    --addposy1: 0%;
+    --addposx2: 1%;
+    --addposx3: 2%;
+    --addposy3: 0%;
+  }
+}
+
+@keyframes select_anim {
+  0% {
+    --d_select: 2%;
+  }
+  99% {
+    --d_select: 2%;
+  }
 }
 
 .item-holder :nth-child(even) {
@@ -165,23 +208,33 @@ body {
 }
 
 .overlay-1 .item-holder {
+  --d_select: 0%;
   clip-path: polygon(
-    var(--x1) var(--y1),
-    var(--x2) var(--y2),
-    var(--x3) var(--y3)
+    calc(var(--x1) - var(--d_select))
+      calc(var(--y1) + calc(var(--d_select) / 2)),
+    calc(var(--x2) - calc(-1 / 2 * var(--d_select)))
+      calc(var(--y2) + var(--d_select)),
+    calc(var(--x3) + var(--d_select)) calc(var(--y3) - var(--d_select))
   );
   background-color: white;
   transition: clip-path 0.05s ease-in-out;
+
+  animation: select_anim 0.4s ease-in-out infinite;
 }
 
 .overlay-2 .item-holder {
   clip-path: polygon(
-    calc(var(--x1) + var(--dx1)) calc(var(--y1) + var(--dy1)),
-    calc(var(--x2) + var(--dx2)) calc(var(--y2) + var(--dy2)),
-    calc(var(--x3) + var(--dx3)) calc(var(--y3) + var(--dy3))
+    calc(var(--x1) + var(--addposx1)) calc(var(--y1) + var(--addposy1)),
+    calc(var(--x2) + var(--addposx2)) calc(var(--y2) + var(--addposy2)),
+    calc(var(--x3) + var(--addposx3)) calc(var(--y3) + var(--addposy3))
   );
   background-color: #ff72bc;
   transition: clip-path 0.05s ease-in-out;
+  animation: overlay_pulse 1s linear infinite;
+  animation-delay: 0.3s;
+}
+
+.overlay-1 .item-holder .selected {
 }
 
 .overlay-1 .menu-item {
@@ -286,7 +339,7 @@ body {
 }
 
 .selected {
-  scale: 1.6;
+  scale: 1.5;
   transition: scale 0.3s ease;
 }
 
@@ -312,7 +365,7 @@ body {
 
 #left-text {
   position: absolute;
-  font-family: "menutext";
+  font-family: menutext;
   -webkit-text-stroke: 29px;
   left: -4px;
   top: 0;
