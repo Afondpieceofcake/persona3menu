@@ -1,15 +1,13 @@
 const originalItems = document.querySelectorAll(".main-menu .menu-item");
 const overlays = document.querySelectorAll(".main-menu_overlay");
 
-/*
 function animate(holder) {
   holder.classList.remove("select-anim");
   void holder.offsetWidth;
   holder.classList.add("select-anim");
 }
-*/
 function itemSelect() {
-  let selector = 0; /* Remember to change this to 0 once prototype is done */
+  let selector = 2; /* Remember to change this to 0 once prototype is done */
   let previousSelector = 0;
 
   originalItems[selector].classList.add("selected", "original");
@@ -52,7 +50,7 @@ function itemSelect() {
 
       holder.classList.remove(`position-${previousSelector + 1}`);
       holder.classList.add(`position-${selector + 1}`);
-      /*animate(holder);*/
+      animate(holder);
     });
   });
 }

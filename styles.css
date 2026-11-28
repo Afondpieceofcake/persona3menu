@@ -89,12 +89,12 @@ body {
   display: flex;
   align-items: center;
   flex-flow: column nowrap;
-  left: -60%;
-  top: 45%;
+  left: -180%;
+  top: -70%;
   background-color: transparent;
   width: fit-content;
   height: fit-content;
-  padding: 10rem;
+  padding: 30rem;
 
   --addposx1: -3%;
   --addposy1: 0%;
@@ -139,10 +139,10 @@ body {
 
 @keyframes select_anim {
   0% {
-    --d_select: 5%;
+    --d_select: 1%;
   }
   90% {
-    --d_select: 5%;
+    --d_select: 1%;
   }
 }
 
@@ -317,36 +317,36 @@ body {
 */
 
 .item-holder.position-1 {
-  --x1: 20.6%;
-  --y1: 23%;
+  --x1: 35.4%;
+  --y1: 32.4%;
 
-  --x2: 73%;
-  --y2: 13.5%;
+  --x2: 64%;
+  --y2: 29%;
 
-  --x3: 79%;
-  --y3: -4%;
+  --x3: 66%;
+  --y3: 22%;
 }
 
 .item-holder.position-2 {
-  --x1: 23%;
-  --y1: 32%;
+  --x1: 37.35%;
+  --y1: 35.4%;
 
-  --x2: 72%;
-  --y2: 32.4%;
+  --x2: 61%;
+  --y2: 36%;
 
-  --x3: 80%;
-  --y3: 12%;
+  --x3: 68.5%;
+  --y3: 27.3%;
 }
 
 .item-holder.position-3 {
-  --x1: 15.3%;
-  --y1: 49%;
+  --x1: 33%;
+  --y1: 41%;
 
-  --x2: 75%;
-  --y2: 38.5%;
+  --x2: 65%;
+  --y2: 37%;
 
-  --x3: 86%;
-  --y3: 15%;
+  --x3: 71%;
+  --y3: 28%;
 }
 
 .item-holder.position-4 {
