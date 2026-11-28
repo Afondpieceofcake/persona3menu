@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap");
 
-/* skrrmbap boop badap  */
+/* defining position modification to be used in per-point translation in overlay clip-path  */
 
 @property --addposx1 {
   syntax: "<percentage>";
@@ -139,28 +139,20 @@ body {
 
 @keyframes select_anim {
   0% {
-    --d_select: 2%;
+    --d_select: 5%;
   }
-  99% {
-    --d_select: 2%;
+  90% {
+    --d_select: 5%;
   }
 }
 
 @keyframes select_anim2 {
   0% {
-    scale: 1.7;
+    scale: 1.9;
   }
   90% {
-    scale: 1.7;
+    scale: 1.9;
   }
-}
-
-.item-holder :nth-child(even) {
-  color: #23affb;
-}
-
-.item-holder :nth-child(odd) {
-  color: #5ee0ff;
 }
 
 .menu-item {
@@ -179,7 +171,7 @@ body {
   -webkit-text-stroke: 7px;
   letter-spacing: -2.3px;
   transform: skewX(-18deg);
-  transition: scale 0.3s ease;
+  transition: scale 0.1s ease;
 }
 
 /* Individual Word Positioning*/
@@ -187,15 +179,59 @@ body {
 .menu-skill {
   rotate: -25deg;
   translate: -2.5rem 1.8rem;
+  color: #0fc8ff;
 }
 
 .menu-item-p {
   rotate: -13deg;
+  color: #0fc8ff;
 }
 
 .menu-equip {
   rotate: -22deg;
   translate: -1.2rem -3.2rem;
+  color: #6be7ff;
+}
+
+.menu-persona {
+  rotate: -21deg;
+  translate: -0.7rem -6.5rem;
+  color: #6efeff;
+}
+
+.menu-stats {
+  translate: 1rem -9.6rem;
+  z-index: -1;
+  rotate: 4deg;
+  color: #0fc8ff;
+}
+
+.menu-quest {
+  translate: -1.6rem -12.4rem;
+  rotate: -15.6deg;
+  z-index: 2;
+  color: #6be7ff;
+}
+
+.menu-social {
+  translate: 5.6rem -16.3rem;
+  rotate: -8deg;
+  text-wrap: nowrap;
+  z-index: 1;
+  color: #6efeff;
+}
+
+.menu-calendar {
+  translate: 0.8rem -19.3rem;
+  rotate: -5deg;
+  color: #6be7ff;
+}
+
+.menu-system {
+  translate: 2rem -21.7rem;
+  rotate: 8deg;
+  z-index: -1;
+  color: #0fc8ff;
 }
 
 /* Overlay management */
@@ -280,29 +316,40 @@ body {
 }
 */
 
-.overlay-1 .item-holder.position-1 {
+.item-holder.position-1 {
   --x1: 20.6%;
-  --y1: 47%;
+  --y1: 23%;
 
   --x2: 73%;
-  --y2: 37.5%;
+  --y2: 13.5%;
 
   --x3: 79%;
-  --y3: 20%;
+  --y3: -4%;
 }
 
-.overlay-1 .item-holder.position-2 {
+.item-holder.position-2 {
   --x1: 23%;
-  --y1: 56%;
+  --y1: 32%;
 
   --x2: 72%;
-  --y2: 56.4%;
+  --y2: 32.4%;
 
   --x3: 80%;
-  --y3: 36%;
+  --y3: 12%;
 }
 
-.overlay-1 .item-holder.position-3 {
+.item-holder.position-3 {
+  --x1: 15.3%;
+  --y1: 49%;
+
+  --x2: 75%;
+  --y2: 38.5%;
+
+  --x3: 86%;
+  --y3: 15%;
+}
+
+.item-holder.position-4 {
   --x1: 15.3%;
   --y1: 73%;
 
@@ -313,6 +360,7 @@ body {
   --y3: 39%;
 }
 
+/* I don't think I  need this aprt since I'm just translating the
 .overlay-2 .item-holder.position-1 {
   --x1: 20.6%;
   --y1: 47%;
@@ -345,17 +393,16 @@ body {
   --x3: 86%;
   --y3: 39%;
 }
+*/
 
 .selected {
-  scale: 1.5;
+  scale: 1.7;
   animation: select_anim2 0.2s linear;
 }
 
 .selected.original {
   color: black;
 }
-
-/* make 3 different ones, and loop their usage */
 
 #left-white {
   position: fixed;
