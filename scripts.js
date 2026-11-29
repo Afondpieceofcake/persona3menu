@@ -7,7 +7,7 @@ function animate(holder) {
   holder.classList.add("select-anim");
 }
 function itemSelect() {
-  let selector = 2; /* Remember to change this to 0 once prototype is done */
+  let selector = 8; /* Remember to change this to 0 once prototype is done */
   let previousSelector = 0;
 
   originalItems[selector].classList.add("selected", "original");
